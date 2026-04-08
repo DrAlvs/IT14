@@ -1,0 +1,11 @@
+Receipt ID: RC-4788
+Date: 10/09/25
+Manny Vargas
+--------------------------------------------------
+Item                           Quantity        Price
+Botched                             1       250.00
+First Aid Kit                       1       100.00
+--------------------------------------------------
+Total:                                       350.00
+Paid:                                        400.00
+Change:                                       50.00

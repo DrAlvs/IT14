@@ -1,0 +1,15 @@
+Receipt ID: RC-7195
+Date: 10/09/25
+Maria Lopez
+--------------------------------------------------
+Item                           Quantity        Price
+Life Boat                           1      1000.00
+Life Jacket                         1       450.00
+Radio                               1       350.00
+Stethosescope                       1       250.00
+Hard Hat                            1       250.00
+Bandage                             5       500.00
+--------------------------------------------------
+Total:                                      2800.00
+Paid:                                       3000.00
+Change:                                      200.00

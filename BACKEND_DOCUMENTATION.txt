@@ -1,0 +1,346 @@
+SAREQUIP INVENTORY MANAGEMENT SYSTEM - BACKEND DOCUMENTATION
+================================================================
+
+This document provides a comprehensive overview of all PHP backend files in the SAREQUIP Inventory Management System, organized by functionality and purpose.
+
+================================================================
+CORE SYSTEM FILES
+================================================================
+
+1. db_connect.php
+   PURPOSE: Database connection configuration
+   DESCRIPTION: Establishes MySQL database connection using mysqli
+   USAGE: Included in all files that need database access
+
+2. header.php
+   PURPOSE: Common page header and navigation
+   DESCRIPTION: Contains HTML head, sidebar navigation, and layout structure
+   FEATURES: 
+   - Session management
+   - Dynamic active page highlighting
+   - Responsive sidebar with navigation links
+   - Logout button positioned at bottom
+
+3. footer.php
+   PURPOSE: Common page footer and scripts
+   DESCRIPTION: Contains closing HTML tags, Bootstrap JS, and notification system
+   FEATURES:
+   - Bootstrap JavaScript
+   - Custom notification system (showNotification function)
+   - Auto-dismiss notifications with progress bar
+
+================================================================
+AUTHENTICATION & SESSION MANAGEMENT
+================================================================
+
+4. login.php
+   PURPOSE: User login interface
+   DESCRIPTION: Beautiful login page with background image and glassmorphism design
+   FEATURES:
+   - Responsive design with backdrop blur effect
+   - Form validation
+   - Redirects to authenticate.php for processing
+
+5. authenticate.php
+   PURPOSE: Login credential verification
+   DESCRIPTION: Validates username/password against employee table
+   FEATURES:
+   - SQL injection protection with prepared statements
+   - Session creation on successful login
+   - Redirects to dashboard.php on success
+
+6. logout.php
+   PURPOSE: User logout functionality
+   DESCRIPTION: Destroys session and redirects to login page
+   FEATURES:
+   - Complete session destruction
+   - Clean logout process
+
+================================================================
+MAIN APPLICATION PAGES
+================================================================
+
+7. dashboard.php
+   PURPOSE: Main dashboard with system overview
+   DESCRIPTION: Central hub displaying key metrics and charts
+   FEATURES:
+   - Live counts (products, orders, customers)
+   - Interactive charts (Chart.js)
+   - Stock in/out analytics (last 30 days)
+   - Most sold items visualization
+   - Responsive card-based layout
+
+8. products.php
+   PURPOSE: Product inventory management
+   DESCRIPTION: Complete product management interface
+   FEATURES:
+   - Product listing with search/filter
+   - Add product modal with supplier selection
+   - Edit product functionality
+   - Delete product with confirmation
+   - Real-time stock quantity display
+
+9. customers.php
+   PURPOSE: Customer relationship management
+   DESCRIPTION: Customer database management
+   FEATURES:
+   - Customer listing with date formatting (date only, no timestamp)
+   - Add customer modal
+   - Edit customer functionality (references edit_customer.php - MISSING FILE)
+   - Delete customer with confirmation modal
+   - Form validation and error handling
+
+10. suppliers.php
+    PURPOSE: Supplier management
+    DESCRIPTION: Supplier database and contact management
+    FEATURES:
+    - Supplier listing
+    - Add supplier modal with AJAX submission
+    - Contact information management
+    - Form validation
+
+11. orders.php
+    PURPOSE: Order management system
+    DESCRIPTION: Complete order processing and management
+    FEATURES:
+    - Order listing with customer information
+    - Add order modal with multi-item support
+    - Edit order functionality
+    - Delete order with confirmation
+    - Dynamic product selection
+    - Order total calculation
+    - Integration with cashier system
+
+12. cashier.php
+    PURPOSE: Point of Sale (POS) system
+    DESCRIPTION: Complete cashier interface for sales processing
+    FEATURES:
+    - Shopping cart functionality
+    - Product selection with stock checking
+    - Quantity management
+    - Checkout process with cash handling
+    - Receipt generation and printing
+    - Stock deduction on sale
+    - Order integration
+
+13. stockadjustments.php
+    PURPOSE: Stock management and adjustments
+    DESCRIPTION: Comprehensive stock control system
+    FEATURES:
+    - Bulk stock in processing
+    - Bulk stock out/adjustment processing
+    - Stock adjustment history
+    - Multiple adjustment types (Stock-Out, Damage, Return)
+    - Transaction management
+    - Stock validation and locking
+
+================================================================
+CRUD OPERATIONS - ADD FUNCTIONS
+================================================================
+
+14. addproduct.php
+    PURPOSE: Add new products to inventory
+    DESCRIPTION: Processes product creation with validation
+    FEATURES:
+    - Input validation and sanitization
+    - Stored procedure integration (AddProduct)
+    - Modern notification system (replaces basic alerts)
+    - Error handling with user-friendly messages
+    - Automatic redirect after success
+
+15. addcustomer.php
+    PURPOSE: Add new customers
+    DESCRIPTION: Customer registration processing
+    FEATURES:
+    - Form validation
+    - Stored procedure integration (AddCustomer)
+    - Success/error handling
+    - Redirect to customers list
+
+16. addsupplier.php
+    PURPOSE: Add new suppliers
+    DESCRIPTION: Supplier registration processing
+    FEATURES:
+    - Input validation
+    - Direct database insertion
+    - Error handling
+    - Success confirmation
+
+================================================================
+CRUD OPERATIONS - UPDATE FUNCTIONS
+================================================================
+
+17. updateproduct.php
+    PURPOSE: Update existing product information
+    DESCRIPTION: Product modification processing
+    FEATURES:
+    - Field validation
+    - Prepared statement for security
+    - Success/error feedback
+    - Redirect to products page
+
+================================================================
+CRUD OPERATIONS - DELETE FUNCTIONS
+================================================================
+
+18. deleteproduct.php
+    PURPOSE: Remove products from inventory
+    DESCRIPTION: Simple product deletion
+    FEATURES:
+    - Direct database deletion
+    - Redirect to products page
+    - Basic error handling
+
+19. deletecustomers.php
+    PURPOSE: Remove customers from database
+    DESCRIPTION: Customer deletion with confirmation
+    FEATURES:
+    - Confirmation modal display
+    - POST-based deletion for security
+    - Redirect after completion
+    - Bootstrap modal integration
+
+================================================================
+STOCK MANAGEMENT FUNCTIONS
+================================================================
+
+20. stockin.php
+    PURPOSE: Stock receiving operations
+    DESCRIPTION: Process incoming stock from suppliers
+    FEATURES:
+    - Product and supplier selection
+    - Quantity and unit price input
+    - Transaction management
+    - Stock quantity updates
+    - Success/error feedback
+
+21. stockout.php
+    PURPOSE: Stock adjustment operations
+    DESCRIPTION: Process stock reductions and adjustments
+    FEATURES:
+    - Multiple adjustment types
+    - Stock validation (prevents overselling)
+    - Transaction management
+    - Reason tracking
+    - Stock quantity updates
+
+================================================================
+UTILITY FUNCTIONS
+================================================================
+
+22. fetchproduct.php
+    PURPOSE: AJAX product data retrieval
+    DESCRIPTION: Returns product information as JSON
+    FEATURES:
+    - Prepared statement security
+    - JSON response format
+    - Error handling
+    - Used by AJAX requests
+
+================================================================
+REDUNDANT/UNUSED FILES (RECOMMENDED FOR DELETION)
+================================================================
+
+23. index.php - REDUNDANT
+    PURPOSE: Old inventory system interface
+    STATUS: UNUSED - Conflicts with current system
+    ISSUES:
+    - References non-existent files (fetch_products.php, add_product.php)
+    - Different styling and structure
+    - Not integrated with current navigation
+
+24. editproduct.php - REDUNDANT
+    PURPOSE: Standalone product editing
+    STATUS: UNUSED - Replaced by modal system
+    ISSUES:
+    - Not referenced anywhere in current system
+    - Basic form without proper styling
+    - References non-existent update_product.php
+
+25. auditlog.php - REDUNDANT
+    PURPOSE: Stock audit logging
+    STATUS: UNUSED - Not integrated with system
+    ISSUES:
+    - No navigation links to access it
+    - Different styling (dark theme vs light theme)
+    - Standalone functionality not connected to main system
+
+================================================================
+MISSING FILES (REFERENCED BUT NOT FOUND)
+================================================================
+
+26. edit_customer.php - MISSING
+    PURPOSE: Customer editing functionality
+    STATUS: REFERENCED in customers.php but file doesn't exist
+    IMPACT: Edit customer button doesn't work
+
+27. fetch_products.php - MISSING
+    PURPOSE: AJAX product fetching
+    STATUS: REFERENCED in index.php but file doesn't exist
+    IMPACT: Old index.php functionality broken
+
+28. add_product.php - MISSING
+    PURPOSE: AJAX product addition
+    STATUS: REFERENCED in index.php but file doesn't exist
+    IMPACT: Old index.php functionality broken
+
+================================================================
+SYSTEM ARCHITECTURE OVERVIEW
+================================================================
+
+AUTHENTICATION FLOW:
+login.php → authenticate.php → dashboard.php
+
+MAIN NAVIGATION:
+- Dashboard (dashboard.php)
+- Products (products.php)
+- Customers (customers.php)
+- Suppliers (suppliers.php)
+- Stock Adjustments (stockadjustments.php)
+- Orders (orders.php)
+- Cashier (cashier.php)
+
+DATA FLOW:
+1. User authentication via login.php
+2. Main dashboard with system overview
+3. CRUD operations for all entities
+4. Stock management with transaction safety
+5. Order processing with POS integration
+
+SECURITY FEATURES:
+- Prepared statements for SQL injection prevention
+- Session management
+- Input validation and sanitization
+- Transaction management for data integrity
+- Error handling and user feedback
+
+TECHNOLOGY STACK:
+- PHP 7.4+
+- MySQL/MariaDB
+- Bootstrap 5.3.0
+- Chart.js for analytics
+- Font Awesome for icons
+- Custom CSS for styling
+
+================================================================
+RECOMMENDATIONS
+================================================================
+
+1. DELETE REDUNDANT FILES:
+   - index.php
+   - editproduct.php
+   - auditlog.php
+
+2. CREATE MISSING FILES:
+   - edit_customer.php (for customer editing functionality)
+
+3. IMPROVEMENTS:
+   - Add proper error logging
+   - Implement user role management
+   - Add data export functionality
+   - Enhance security with CSRF protection
+   - Add backup and restore functionality
+
+================================================================
+END OF DOCUMENTATION
+================================================================
